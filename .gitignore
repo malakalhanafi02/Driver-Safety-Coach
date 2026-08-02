@@ -216,3 +216,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Dataset — never commit raw driving data
+data/raw/
+
+# Node/React
+node_modules/
+dist/
+.env.local
+
+# Environment secrets
+.env
