@@ -23,6 +23,42 @@ behavior) and scores it in layers:
 - **Layers 2+ (not yet built):** behavioral trends, trip-level scoring,
   coaching feedback.
 
+### Why phone sensors, not dashcams or dedicated hardware
+
+The premise behind the original DriveSafe research (per both papers cited
+below) is that purpose-built driver-monitoring hardware is expensive, but
+a phone already sitting in the car — accelerometer, GPS, camera — can
+approximate the same signals at near-zero marginal cost. UAH-DriveSet was
+collected exactly that way: an iPhone running the DriveSafe app, mounted
+on the windshield, no dedicated automotive sensors involved. That
+tradeoff is also the direct explanation for the sensor-noise issues
+documented in this project — like the GPS-course-derived turning-detection
+problem in [Appendix B](#appendix-b-layer-1-rule-based-event-flagging): a
+phone's GPS and accelerometer are simply noisier than purpose-built
+automotive sensors. That's a real cost of the phone-based approach the
+original research chose, not a flaw introduced by this project's pipeline.
+
+## Use Cases
+
+Fairness-aware driver safety scoring built on data a driver already
+generates has a few concrete applications:
+
+- **Fleet management** — monitor driver safety across a fleet using Layer
+  1/2 output without penalizing drivers stuck with harder routes (city
+  driving vs. highway); Layer 1's curvature-adjusted turning specifically
+  exists so a curvy route doesn't read as aggressive driving.
+- **Usage-based insurance** — score driving behavior from data collected
+  on a phone drivers already own, instead of requiring a separate
+  hardware "black box" installed in the vehicle.
+- **Driver coaching/training programs** — Layer 2's behavior
+  classification (normal/drowsy/aggressive) feeds specific, constructive
+  feedback instead of a raw score, which is what Layer 3's AI coaching is
+  for: telling a driver *what* to improve, not just *that* something
+  needs improving.
+- **Personal driving improvement** — an individual driver running this
+  voluntarily on their own trips to see how patterns like harsh-braking
+  rate or lane weaving trend over time.
+
 ## Status
 
 - ✅ **Sensor format verified, not assumed** — units, axis orientation

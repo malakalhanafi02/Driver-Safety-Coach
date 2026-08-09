@@ -1,0 +1,15 @@
+# Core - imported directly by src/*.py
+numpy==2.4.2
+scikit-learn==1.9.0
+
+# Upgraded alongside scikit-learn to fix a NumPy 2.x binary-compatibility
+# break (the previously-installed scikit-learn 1.3.0 / scipy 1.11.1 /
+# pandas build were compiled against NumPy 1.x and failed to import
+# under NumPy 2.4.2). scikit-learn imports pandas internally
+# (sklearn.utils.fixes), which is why pandas/numexpr/bottleneck/pyarrow
+# are pinned here even though src/*.py never imports them directly.
+scipy==1.17.1
+pandas==3.0.5
+numexpr==2.14.2
+bottleneck==1.6.0
+pyarrow==25.0.0
