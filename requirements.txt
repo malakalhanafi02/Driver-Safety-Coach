@@ -1,0 +1,9 @@
+numpy==2.4.2
+scikit-learn==1.9.0
+
+# transitive deps pulled in by scikit-learn's pandas dependency
+scipy==1.17.1
+pandas==3.0.5
+numexpr==2.14.2
+bottleneck==1.6.0
+pyarrow==25.0.0
